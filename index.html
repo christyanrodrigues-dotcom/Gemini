@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog de Filmes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CineBlog 🎬</h1>
+        <p>Minhas opiniões e indicações sobre o mundo do cinema</p>
+    </header>
+
+    <main class="container">
+        
+        <article class="post">
+            <h2>Análise: O Melhor Filme do Ano</h2>
+            <p class="data">Postado em: 30 de Junho de 2026</p>
+            
+            <img src="filme1.jpg" alt="Cartaz do Filme" class="imagem-filme">
+            
+            <p class="texto-filme">
+                Este filme traz uma experiencia visual incrível e uma história emocionante do início ao fim. 
+                Os personagens sao muito bem construidos e a trilha sonora se encaixa perfeitamente em cada cena. 
+                Com certeza e um forte candidato a premiações!
+            </p>
+            
+            <span class="nota">Nota: ⭐⭐⭐⭐⭐ (5/5)</span>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Criado por Mim no VS Code</p>
+    </footer>
+
+</body>
+</html>/* Configuracoes Gerais */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #141414; /* Fundo escuro estilo Netflix */
+    color: #ffffff;
+}
+
+/* Cabecalho */
+header {
+    background-color: #E50914; /* Vermelho vibrante */
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+/* Container do Conteudo */
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Caixa do Post */
+.post {
+    background-color: #222222;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.post h2 {
+    color: #E50914;
+    margin-top: 0;
+}
+
+.data {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* Imagem do Filme */
+.imagem-filme {
+    width: 100%;       /* Ocupa a largura total do post */
+    max-height: 400px; /* Limita a altura para nao quebrar a pagina */
+    object-fit: cover; /* Ajusta a imagem sem distorcer */
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.texto-filme {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.nota {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #f1c40f;
+}
+
+/* Rodape */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 0.9rem;
+}
