@@ -1,29 +1,272 @@
-header {
-    background-color: #183C63;
-    color: #FFFFFF;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 16px;
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena FC | O Seu Portal de Futebol Interativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    .secao-conteudo { display: none; }
+    .secao-conteudo.ativa { display: block; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans min-h-screen flex flex-col justify-between">
 
-main {
-    background-color: #FFFFFF;
-    color: #183C63;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 16px;
-}
+  <!-- CABEÇALHO COM NAV INTERATIVA -->
+  <header class="bg-black/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+      
+      <!-- LOGO -->
+      <div class="flex items-center space-x-2 cursor-pointer" onclick="navegarPara('home')">
+        <i class="ph ph-soccer-ball text-3xl text-emerald-500"></i>
+        <span class="text-2xl font-black tracking-wider uppercase text-white">ARENA<span class="text-emerald-500">FC</span></span>
+      </div>
 
-article {
-    display: flex;
-}
+      <!-- BUSCA RÁPIDA -->
+      <div class="relative flex-1 max-w-xs hidden sm:block">
+        <input type="text" id="campo-busca" oninput="filtrarPorBusca()" placeholder="Buscar notícia..." 
+               class="w-full bg-gray-900 border border-gray-700 text-xs text-white rounded-full py-2 pl-4 pr-10 focus:outline-none focus:border-emerald-500">
+        <i class="ph ph-magnifying-glass absolute right-3 top-2.5 text-gray-400"></i>
+      </div>
+      
+      <!-- NAVEGAÇÃO DE ABAS PRINCIPAIS -->
+      <nav class="flex flex-wrap gap-2 md:gap-6 text-sm font-semibold uppercase tracking-wide">
+        <button onclick="navegarPara('home')" id="aba-home" class="btn-aba text-emerald-400 border-b-2 border-emerald-500 pb-1">Início</button>
+        <button onclick="navegarPara('noticias')" id="aba-noticias" class="btn-aba text-gray-400 hover:text-white pb-1">Notícias</button>
+        <button onclick="navegarPara('jogos')" id="aba-jogos" class="btn-aba text-gray-400 hover:text-white pb-1">Central de Jogos</button>
+        <button onclick="navegarPara('tabela')" id="aba-tabela" class="btn-aba text-gray-400 hover:text-white pb-1">Classificação</button>
+      </nav>
 
-img {
-    width: 80px;
-    height: 80px;
-}
+      <button onclick="notificacoesAoVivo()" class="bg-emerald-500 hover:bg-emerald-600 text-black font-bold px-4 py-2 rounded-full text-xs transition flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span> AO VIVO
+      </button>
+    </div>
+  </header>
 
-.artigo-autor {
-    font-weight: bold;
-}
+  <!-- CONTEÚDO DINÂMICO DO SITE -->
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
+
+    <!-- SEÇÃO 1: PÁGINA INICIAL (HOME) -->
+    <section id="secao-home" class="secao-conteudo ativa">
+      
+      <!-- HERO BANNER -->
+      <div class="relative rounded-3xl overflow-hidden border border-gray-800 mb-8 cursor-pointer group"
+           onclick="abrirNoticia('Especial Champions 2026', 'Mata-mata definido! Veja a análise tática das melhores equipes da temporada.', 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1200')">
+        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1200" class="w-full h-80 md:h-[400px] object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end">
+          <span class="bg-emerald-500 text-black text-xs font-black px-3 py-1 rounded w-fit mb-2 uppercase">Destaque da Rodada</span>
+          <h1 class="text-2xl md:text-4xl font-extrabold text-white group-hover:text-emerald-400 transition">Especial Champions 2026: A caminhada até a grande final</h1>
+        </div>
+      </div>
+
+      <!-- FILTRO DE CATEGORIAS RÁPIDO -->
+      <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+        <button onclick="filtrarCategoria('todos')" class="bg-gray-800 hover:bg-emerald-500 hover:text-black px-4 py-1.5 rounded-full text-xs font-bold transition">Todos</button>
+        <button onclick="filtrarCategoria('brasileirao')" class="bg-gray-800 hover:bg-emerald-500 hover:text-black px-4 py-1.5 rounded-full text-xs font-bold transition">Brasileirão</button>
+        <button onclick="filtrarCategoria('champions')" class="bg-gray-800 hover:bg-emerald-500 hover:text-black px-4 py-1.5 rounded-full text-xs font-bold transition">Champions</button>
+        <button onclick="filtrarCategoria('mercado')" class="bg-gray-800 hover:bg-emerald-500 hover:text-black px-4 py-1.5 rounded-full text-xs font-bold transition">Mercado da Bola</button>
+      </div>
+
+      <!-- GRID DE CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="grid-cards">
+        
+        <div class="card-item brasileirao bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden cursor-pointer hover:border-emerald-500 transition"
+             onclick="abrirNoticia('Liderança no Brasileirão', 'A disputa ponto a ponto pelo topo da tabela esquenta no segundo turno.', 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=600')">
+          <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=600" class="h-48 w-full object-cover">
+          <div class="p-4">
+            <span class="text-amber-400 text-[10px] font-bold uppercase">Brasileirão</span>
+            <h3 class="font-bold text-lg mt-1 title-card">Liderança em Jogo no Fim de Semana</h3>
+          </div>
+        </div>
+
+        <div class="card-item mercado bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden cursor-pointer hover:border-emerald-500 transition"
+             onclick="abrirNoticia('Últimas do Mercado', 'Clube europeu faz proposta milionária por revelação sul-americana.', 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=600')">
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=600" class="h-48 w-full object-cover">
+          <div class="p-4">
+            <span class="text-blue-400 text-[10px] font-bold uppercase">Mercado</span>
+            <h3 class="font-bold text-lg mt-1 title-card">Proposta Milionária por Revelação</h3>
+          </div>
+        </div>
+
+        <div class="card-item champions bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden cursor-pointer hover:border-emerald-500 transition"
+             onclick="abrirNoticia('Mata-Mata Eletrizante', 'Análise dos confrontos das oitavas de final da liga europeia.', 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=600')">
+          <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=600" class="h-48 w-full object-cover">
+          <div class="p-4">
+            <span class="text-purple-400 text-[10px] font-bold uppercase">Champions</span>
+            <h3 class="font-bold text-lg mt-1 title-card">Mata-Mata Eletrizante Definido</h3>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: NOTÍCIAS COMPLETA -->
+    <section id="secao-noticias" class="secao-conteudo">
+      <h2 class="text-2xl font-black mb-6 text-emerald-400">Todas as Notícias</h2>
+      <p class="text-gray-400 text-sm">Acompanhe a cobertura em tempo real dos bastidores do futebol nacional e internacional.</p>
+    </section>
+
+    <!-- SEÇÃO 3: CENTRAL DE JOGOS -->
+    <section id="secao-jogos" class="secao-conteudo">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-black text-emerald-400">Placar da Rodada</h2>
+        <div class="flex gap-2">
+          <button onclick="trocarRodada(-1)" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-xs">◀</button>
+          <span id="label-rodada" class="text-xs font-bold self-center text-emerald-400">Rodada 20</span>
+          <button onclick="trocarRodada(1)" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-xs">▶</button>
+        </div>
+      </div>
+      <div id="container-jogos" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Jogos dinâmicos via JS -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: TABELA DE CLASSIFICAÇÃO -->
+    <section id="secao-tabela" class="secao-conteudo">
+      <h2 class="text-2xl font-black mb-6 text-emerald-400">Tabela do Campeonato</h2>
+      <div class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-black text-gray-400 text-xs uppercase">
+            <tr>
+              <th class="p-4">Pos</th>
+              <th class="p-4">Clube</th>
+              <th class="p-4">Pts</th>
+              <th class="p-4">PJ</th>
+              <th class="p-4">V</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-800" id="tabela-corpo">
+            <!-- Tabela via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE LEITURA COMPLETA -->
+  <div id="modal-leitura" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl max-w-xl w-full p-6 relative">
+      <button onclick="fecharModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-bold">&times;</button>
+      <h2 id="modal-titulo" class="text-xl font-extrabold text-emerald-400 mb-2"></h2>
+      <img id="modal-img" class="w-full h-48 object-cover rounded-xl mb-4">
+      <p id="modal-texto" class="text-gray-300 text-sm leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-black border-t border-gray-800 py-6 text-center text-gray-500 text-xs">
+    <p>© 2026 Arena FC - Portal Dinâmico para GitHub Pages</p>
+  </footer>
+
+  <!-- LÓGICA JAVASCRIPT DAS ABAS E INTERATIVIDADE -->
+  <script>
+    // 1. Troca de Seções/Abas Principais
+    function navegarPara(secaoId) {
+      document.querySelectorAll('.secao-conteudo').forEach(s => s.classList.remove('ativa'));
+      document.querySelectorAll('.btn-aba').forEach(b => {
+        b.classList.remove('text-emerald-400', 'border-b-2', 'border-emerald-500');
+        b.classList.add('text-gray-400');
+      });
+
+      document.getElementById(`secao-${secaoId}`).classList.add('ativa');
+      const btnAtivo = document.getElementById(`aba-${secaoId}`);
+      if (btnAtivo) {
+        btnAtivo.classList.add('text-emerald-400', 'border-b-2', 'border-emerald-500');
+        btnAtivo.classList.remove('text-gray-400');
+      }
+    }
+
+    // 2. Filtro de Categorias por Clicks
+    function filtrarCategoria(cat) {
+      document.querySelectorAll('.card-item').forEach(card => {
+        if (cat === 'todos' || card.classList.contains(cat)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 3. Busca em Tempo Real
+    function filtrarPorBusca() {
+      const termo = document.getElementById('campo-busca').value.toLowerCase();
+      document.querySelectorAll('.card-item').forEach(card => {
+        const titulo = card.querySelector('.title-card').innerText.toLowerCase();
+        card.style.display = titulo.includes(termo) ? 'block' : 'none';
+      });
+    }
+
+    // 4. Sistema do Placar Interativo
+    let rodada = 20;
+    const dadosJogos = {
+      19: [{ t1: "Flamengo", t2: "Vasco", res: "2 x 1" }, { t1: "Grêmio", t2: "Inter", res: "0 x 0" }],
+      20: [{ t1: "Palmeiras", t2: "São Paulo", res: "HOJE 21:30" }, { t1: "Real Madrid", t2: "Barcelona", res: "AMANHÃ 16:00" }],
+      21: [{ t1: "Santos", t2: "Corinthians", res: "DOM 16:00" }, { t1: "Arsenal", t2: "Chelsea", res: "DOM 18:00" }]
+    };
+
+    function renderizarJogos() {
+      document.getElementById('label-rodada').innerText = `Rodada ${rodada}`;
+      const div = document.getElementById('container-jogos');
+      div.innerHTML = '';
+      (dadosJogos[rodada] || []).forEach(j => {
+        div.innerHTML += `
+          <div class="bg-gray-900 p-4 rounded-xl border border-gray-800 flex justify-between items-center">
+            <span class="font-bold text-sm">${j.t1}</span>
+            <span class="text-xs font-black text-emerald-400 bg-black/50 px-3 py-1 rounded">${j.res}</span>
+            <span class="font-bold text-sm">${j.t2}</span>
+          </div>`;
+      });
+    }
+
+    function trocarRodada(delta) {
+      if (dadosJogos[rodada + delta]) {
+        rodada += delta;
+        renderizarJogos();
+      }
+    }
+
+    // 5. Tabela de Classificação
+    const times = [
+      { pos: 1, nome: "Palmeiras", pts: 45, pj: 20, v: 14 },
+      { pos: 2, nome: "Flamengo", pts: 43, pj: 20, v: 13 },
+      { pos: 3, nome: "Cruzeiro", pts: 38, pj: 20, v: 11 },
+      { pos: 4, nome: "Mirassol", pts: 35, pj: 20, v: 10 }
+    ];
+
+    function renderizarTabela() {
+      const tbody = document.getElementById('tabela-corpo');
+      tbody.innerHTML = times.map(t => `
+        <tr class="hover:bg-gray-800/50">
+          <td class="p-4 font-bold text-emerald-400">${t.pos}º</td>
+          <td class="p-4 font-bold">${t.nome}</td>
+          <td class="p-4">${t.pts}</td>
+          <td class="p-4 text-gray-400">${t.pj}</td>
+          <td class="p-4 text-gray-400">${t.v}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 6. Janela Modal de Notícias
+    function abrirNoticia(titulo, texto, img) {
+      document.getElementById('modal-titulo').innerText = titulo;
+      document.getElementById('modal-texto').innerText = texto;
+      document.getElementById('modal-img').src = img;
+      document.getElementById('modal-leitura').classList.remove('hidden');
+    }
+
+    function fecharModal() {
+      document.getElementById('modal-leitura').classList.add('hidden');
+    }
+
+    function notificacoesAoVivo() {
+      alert("Acompanhamento Ao Vivo ativado! Você receberá atualizações das partidas.");
+    }
+
+    // Inicialização do Portal
+    renderizarJogos();
+    renderizarTabela();
+  </script>
+</body>
+</html>
